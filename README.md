@@ -34,6 +34,18 @@ print(result.datetime)    # tomorrow at 19:00
 print(result.to_dict())   # JSON-friendly dict
 ```
 
+To try the same parser from your terminal, pass a quoted example message:
+
+```bash
+python -m roman_urdu "kal shaam 7 baje appointment chahiye"
+```
+
+The command prints the booking intent, normalized text, an ISO datetime
+for tomorrow at 19:00 (relative to your local date), and the numbers `[7]`.
+If no datetime is found, it prints `datetime: None`. Use
+`python -m roman_urdu --help` for usage. The command only parses text
+locally; it does not send a message or make an appointment.
+
 Individual building blocks are importable too:
 
 ```python
