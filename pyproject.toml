@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roman-urdu-toolkit"
+version = "0.1.0"
+description = "Understand Roman Urdu chat messages: normalization, intent detection, date/time extraction, and Urdu number-word parsing. Zero dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Farhan Zafar" }]
+keywords = ["roman-urdu", "urdu", "nlp", "whatsapp", "chatbot", "pakistan"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["roman_urdu"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
