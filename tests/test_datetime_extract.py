@@ -1,8 +1,28 @@
-from datetime import date, time
+from datetime import date, time, timedelta
 
-from roman_urdu import extract_date, extract_datetime, extract_time
+from roman_urdu import extract_date, extract_datetime, extract_duration, extract_time
 
 TODAY = date(2026, 12, 26)
+
+
+def test_duration_hours():
+    assert extract_duration("aadha ghanta") == timedelta(minutes=30)
+    assert extract_duration("ek ghanta") == timedelta(hours=1)
+    assert extract_duration("do ghante baad call karna") == timedelta(hours=2)
+    assert extract_duration("Adha ghnta!") == timedelta(minutes=30)
+
+
+def test_duration_minutes():
+    assert extract_duration("das minute") == timedelta(minutes=10)
+    assert extract_duration("pandra minute baad") == timedelta(minutes=15)
+    assert extract_duration("3 baje se 20 minute") == timedelta(minutes=20)
+
+
+def test_no_duration():
+    assert extract_duration("kal shaam 7 baje") is None
+    assert extract_duration("kitne ghante?") is None
+    assert extract_duration("1.5 ghante") is None
+    assert extract_duration("") is None
 
 
 def test_relative_days():

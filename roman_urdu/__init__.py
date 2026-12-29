@@ -11,7 +11,7 @@ date/time extraction, and Urdu number-word parsing.
 'booking'
 """
 
-from .datetime_extract import extract_date, extract_datetime, extract_time
+from .datetime_extract import extract_date, extract_datetime, extract_duration, extract_time
 from .intent import INTENTS, detect_intent
 from .normalize import normalize
 from .numbers import find_numbers, parse_number_words
@@ -26,6 +26,7 @@ __all__ = [
     "detect_intent",
     "extract_date",
     "extract_datetime",
+    "extract_duration",
     "extract_time",
     "find_numbers",
     "normalize",

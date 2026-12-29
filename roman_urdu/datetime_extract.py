@@ -70,6 +70,19 @@ def _word_to_int(token: str) -> int | None:
     return _NUMBER_WORDS.get(token)
 
 
+def extract_duration(text: str) -> timedelta | None:
+    """Return the first explicit hour or minute duration, not a clock time."""
+    pattern = r"(?<![\w:./-])([a-z]+|\d{1,9})\s+(ghanta|minutes?)\b"
+    for match in re.finditer(pattern, normalize(text)):
+        amount, unit = match.groups()
+        if amount == "aadha" and unit == "ghanta":
+            return timedelta(minutes=30)
+        value = _word_to_int(amount)
+        if value is not None:
+            return timedelta(hours=value) if unit == "ghanta" else timedelta(minutes=value)
+    return None
+
+
 def extract_date(text: str, today: date | None = None) -> date | None:
     """Extract a calendar date from a Roman Urdu message, if present."""
     normalized = normalize(text)

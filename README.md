@@ -43,11 +43,12 @@ print(result.to_dict())   # JSON-friendly dict
 Individual building blocks are importable too:
 
 ```python
-from roman_urdu import normalize, detect_intent, extract_datetime, parse_number_words
+from roman_urdu import normalize, detect_intent, extract_datetime, extract_duration, parse_number_words
 
 normalize("fees kitnay hain?")            # 'fees kitne hain'
 detect_intent("meri appointment cancel kar dein")  # 'cancellation'
 extract_datetime("parson subah 9 baje")   # day after tomorrow, 09:00
+extract_duration("do ghante baad")        # timedelta(hours=2)
 parse_number_words("paanch sau rupay")    # 500
 ```
 
@@ -61,7 +62,6 @@ parse_number_words("paanch sau rupay")    # 500
 
 - Saraiki and Punjabi (Roman script) variants
 - More intents: location inquiry, doctor availability, follow-up
-- Duration parsing (`aadha ghanta`, `do ghante baad`)
 - Optional ML intent classifier trained on community-contributed examples
 - JavaScript/TypeScript port
 
